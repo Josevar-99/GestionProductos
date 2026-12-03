@@ -7,7 +7,12 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\GestionProductos.Application\GestionProductos.Application.csproj" />
+      <ProjectReference Include="..\GestionProductos.Infrastructure\GestionProductos.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>
