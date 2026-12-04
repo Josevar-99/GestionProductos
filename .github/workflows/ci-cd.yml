@@ -1,0 +1,37 @@
+name: CI-CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  DOTNET_VERSION: '10.0.x'
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restaurar dependencias
+        run: dotnet restore
+
+      - name: Compilar
+        run: dotnet build --no-restore -c Release
+
+      - name: Ejecutar pruebas
+        run: dotnet test --no-build -c Release
+
+      - name: Publicar API
+        run: dotnet publish src/GestionProductos.Api -c Release -o ./publish --no-build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api
+          path: ./publish
